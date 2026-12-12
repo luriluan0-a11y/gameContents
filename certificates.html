@@ -112,6 +112,15 @@
       font-size: 0.88rem; font-weight: 600;
       text-align: center;
     }
+    .cert-featured {
+      display: flex;
+      margin-bottom: 0.8rem;
+    }
+    .cert-featured .cert-item { width: 140px; max-width: 100%; }
+    .cert-thumb.wide {
+      width: 100%; height: auto;
+      aspect-ratio: 960 / 654; object-fit: contain;
+    }
 
     /* ── FOOTER ── */
     footer {
@@ -124,6 +133,7 @@
     @media (max-width: 540px) {
       nav .nav-links { display: none; }
       .cert-grid { justify-content: center; }
+      .cert-featured { justify-content: center; }
     }
   </style>
 </head>
@@ -173,8 +183,16 @@
   <section id="course">
     <div class="sec-header">
       <span class="sec-label">certificates of completion</span>
-      <span class="sec-count">4</span>
+      <span class="sec-count">5</span>
       <div class="sec-line"></div>
+    </div>
+    <div class="cert-featured">
+      <div class="cert-item">
+        <a href="image/20261212_claude101.png" target="_blank" rel="noopener">
+          <img src="image/20261212_claude101.png" alt="Claude 101 수료 배지" class="cert-thumb wide" />
+        </a>
+        <b>Claude Academy · Claude 101 수료</b>
+      </div>
     </div>
     <div class="cert-grid">
       <div class="cert-item">
