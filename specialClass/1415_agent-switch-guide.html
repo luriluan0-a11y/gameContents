@@ -103,6 +103,8 @@
   .btn:hover{background:#d4920a;}
   .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);}
   .btn.ghost:hover{border-color:var(--navy);}
+  .btn.sky{background:#dceaf5;color:var(--navy);border:1px solid #c3d9ec;}
+  .btn.sky:hover{background:#cfe2f1;border-color:var(--blue);}
 
   .showcase{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
   @media(max-width:720px){.showcase{grid-template-columns:1fr;}}
@@ -183,6 +185,10 @@
         </ul>
       </div>
     </div>
+    <figure style="margin:22px 0 0;">
+      <img src="https://game-contents.vercel.app/image/146_anti.png" alt="한 AI 코딩 도구 업데이트 뒤 토큰이 금방 떨어지고 성능이 떨어졌다는 사용자 댓글 모음" loading="lazy" style="display:block;width:100%;max-width:820px;margin:0 auto;border:1px solid var(--line);border-radius:14px;">
+      <figcaption class="legend" style="text-align:center;">한 도구에만 기대면, 업데이트 하나로 일이 멈출 수 있습니다.</figcaption>
+    </figure>
   </section>
 
   <!-- BRAIN -->
@@ -190,7 +196,19 @@
     <h2><span class="num">01</span>나의 두뇌를 컴퓨터에 옮기기</h2>
     <p class="sub">에이전트가 읽을 수 있게, 내 자료를 정해진 자리에 둔다</p>
 
-    <h3>PARA — 자료를 네 칸으로 나눈다</h3>
+    <h3>먼저 옵시디언(Obsidian) 설치하기</h3>
+    <p>옵시디언은 <strong>마크다운 노트 앱</strong>입니다. 노트가 회사 서버가 아니라 <strong>내 컴퓨터의 폴더에 일반 파일(.md)로 저장</strong>되므로, 어떤 에이전트로 갈아타도 그 폴더를 그대로 열어 읽을 수 있습니다. 옵시디언이 관리하는 이 폴더를 <strong>볼트(Vault)</strong>라고 부릅니다.</p>
+    <ol class="steps">
+      <li>공식 사이트에서 내 운영체제용 설치 파일을 받아 설치합니다. 개인 사용은 무료입니다.</li>
+      <li>옵시디언을 열고 <strong>"새 보관함 만들기(Create new vault)"</strong>를 누릅니다.</li>
+      <li>볼트 이름(예: <code>MyBrain</code>)을 정하고, 찾기 쉬운 위치(예: 문서 폴더)를 골라 만듭니다. 개인정보가 들어 있는 폴더 안에는 만들지 않습니다.</li>
+    </ol>
+    <div style="margin-top:12px">
+      <a class="btn ghost" href="https://obsidian.md/" target="_blank" rel="noopener">옵시디언 내려받기 →</a>
+      <a class="btn sky" href="https://game-contents.vercel.app/mentoring/05.markdown_gaide.html" target="_blank" rel="noopener">마크다운 사용법 →</a>
+    </div>
+
+    <h3 style="margin-top:26px">PARA — 자료를 네 칸으로 나눈다</h3>
     <div class="para">
       <div class="pp"><b>P</b><span>Projects</span><small>끝이 있는 일. 마감과 목표가 있다</small></div>
       <div class="pa"><b>A</b><span>Areas</span><small>끝없이 책임지는 영역. 건강, 재정, 맡은 업무</small></div>
@@ -213,22 +231,51 @@
       <a class="btn ghost" href="https://johnnydecimal.com/" target="_blank" rel="noopener">Johnny.Decimal 공식 사이트 →</a>
     </div>
 
-    <h3 style="margin-top:26px">실습 ① 다운로드 폴더 정리하기</h3>
+    <h3 style="margin-top:26px">실습 ①-1 볼트에 폴더 구조 만들기</h3>
+    <p>정리할 자리부터 만듭니다. VS Code에서 <strong>볼트 폴더를 열고</strong>(메뉴 <em>파일 → 폴더 열기</em>) 에이전트에게 아래 요청문을 복사해 붙여 넣으면 폴더를 만들어 줍니다.</p>
+    <div class="prompt"><button class="copy" type="button">복사</button><span class="body">지금 열려 있는 폴더는 내 옵시디언 볼트야. 이 폴더 맨 위에 아래 다섯 폴더를 만들어 줘.
+
+000_inbox      : 아직 자리를 못 정한 것
+100_working    : 진행 중인 일 (Projects · Areas)
+200_created    : 완성해서 내보낸 결과물
+300_collected  : 모은 참고 자료 (Resources)
+400_archive    : 끝났거나 쉬는 일 (Archive)
+
+규칙:
+1. 이미 있는 파일과 폴더는 옮기거나 지우지 마.
+2. 하위 폴더는 아직 만들지 마.
+3. 다 만들면 폴더 목록을 보여 주고, 폴더 이름과 용도를 적은 AGENTS.md 파일도 맨 위에 만들어 줘.</span></div>
+    <p>에이전트 없이 직접 만들려면 옵시디언 왼쪽 파일 탐색기의 <strong>새 폴더</strong> 아이콘으로 아래 다섯 폴더를 만듭니다.</p>
+<div class="tree">000_inbox/       <span class="c">← 아직 자리를 못 정한 것</span>
+100_working/     <span class="c">← 진행 중인 일 (Projects · Areas)</span>
+200_created/     <span class="c">← 완성해서 내보낸 결과물</span>
+300_collected/   <span class="c">← 모은 참고 자료 (Resources)</span>
+400_archive/     <span class="c">← 끝났거나 쉬는 일 (Archive)</span></div>
+    <ul>
+      <li><code>100_working/</code> 안에는 지금 하는 일을 <code>101_</code>, <code>102_</code>처럼 번호를 이어 붙여 만듭니다.</li>
+      <li>하위 폴더는 처음부터 많이 만들지 않습니다. 실습 ①-2에서 파일을 옮기며 필요할 때 늘립니다.</li>
+    </ul>
+
+    <h3 style="margin-top:26px">실습 ①-2 다운로드 폴더 정리하기</h3>
     <ul>
       <li><strong>다운로드 폴더</strong>나 <strong>카카오톡 받은 파일 폴더</strong>를 열어 봅니다.</li>
       <li>개인정보가 들어 있다면 그 폴더는 쓰지 말고, <strong>개인정보가 없는 다른 폴더</strong>로 실습합니다.</li>
-      <li>파일 목록을 에이전트에게 보여 주고, PARA + 번호 구조로 나눌 안을 받아 봅니다.</li>
+      <li>파일 목록을 에이전트에게 보여 주고, 실습 ①-1에서 만든 <strong>볼트의 폴더 구조</strong>로 나눌 안을 받아 봅니다.</li>
     </ul>
 
     <h3 style="margin-top:20px">소크라테스 문답법 — AI가 묻고, 내가 답한다</h3>
     <p>정리 기준은 AI가 정하는 게 아니라 내가 정합니다. AI에게 <strong>답을 달라고 하지 말고 질문을 하게</strong> 하면, 내 머릿속 분류 기준이 말로 나옵니다.</p>
     <div class="prompt"><button class="copy" type="button">복사</button><span class="body">너는 소크라테스처럼 질문하는 정리 코치야. 답이나 정리안을 먼저 주지 말고, 한 번에 질문 하나씩만 해 줘.
 
-목표: 내 [다운로드 폴더]를 PARA(Projects·Areas·Resources·Archive)와 번호 붙인 폴더 구조로 정리하는 것.
+목표: 내 [다운로드 폴더]의 파일을 내 옵시디언 볼트의 폴더 구조(000_inbox, 100_working, 200_created, 300_collected, 400_archive)로 나눠 정리하는 것.
 
 1. 내가 지금 진행 중인 일, 계속 책임지는 영역, 모아 두는 자료가 무엇인지 차례로 물어봐.
 2. 내 답이 모호하면 꼬리 질문으로 구체화해 줘.
-3. 질문이 충분히 쌓이면 그때 폴더 구조(번호 포함) 초안을 제안하고, 내가 고칠 점을 물어봐.</span></div>
+3. 질문이 충분히 쌓이면 그때 파일마다 옮길 폴더와, 필요하면 새로 만들 하위 폴더(번호 포함) 초안을 제안하고, 내가 고칠 점을 물어봐.</span></div>
+
+    <h3 style="margin-top:24px">실습용 자료 내려받기</h3>
+    <p>정리해 볼 파일이 마땅치 않거나 개인정보 때문에 내 폴더를 쓰기 어렵다면, 아래 실습용 자료를 받아 압축을 풀고 그 파일들로 실습합니다. AI 활용(PARA·Johnny.Decimal, 소크라테스식 질문, MCP, 크론잡 등)을 다룬 마크다운 노트 7개가 들어 있습니다.</p>
+    <a class="btn" href="1415_download.zip" download>실습용 자료 받기 (1415_download.zip) ↓</a>
   </section>
 
   <!-- AGENTS -->
@@ -244,9 +291,27 @@
     <h3 style="margin-top:24px">도구는 VS Code 하나로</h3>
     <ul>
       <li>편집기(IDE)는 <strong>VS Code</strong>를 씁니다.</li>
-      <li>각 에이전트는 VS Code의 <strong>확장(Extension)</strong>으로 설치합니다. 확장 탭(<code>Ctrl+Shift+X</code>)에서 이름으로 검색합니다.</li>
+      <li>각 에이전트는 VS Code의 <strong>확장(Extension)</strong>으로 설치합니다.</li>
       <li>에이전트를 바꿔도 <strong>열어 둔 폴더와 파일은 그대로</strong>입니다. 이것이 환승의 핵심입니다.</li>
     </ul>
+
+    <h3 style="margin-top:24px">실습 준비 — 설치 3단계</h3>
+    <ol class="steps">
+      <li><strong>VS Code 설치</strong><br>
+        공식 사이트에서 내 운영체제(Windows·macOS)용 설치 파일을 받아 실행합니다. Windows에서는 설치 중 <strong>"PATH에 추가"</strong>와 <strong>"Code로 열기" 작업 추가</strong>에 체크해 두면 폴더를 바로 VS Code로 열 수 있습니다.</li>
+      <li><strong>Node.js 설치</strong><br>
+        04에서 스킬(grill-me)을 설치할 때 쓰는 <code>npx</code> 명령은 <strong>Node.js에 들어 있습니다.</strong> Node.js가 없으면 <code>npx</code>를 실행할 수 없으므로 미리 설치합니다. 공식 사이트에서 <strong>LTS</strong>(장기 지원) 버전을 받아 기본 설정 그대로 설치합니다.<br>
+        설치 후 VS Code를 <strong>껐다 다시 켜고</strong>, 터미널(메뉴 <em>터미널 → 새 터미널</em>, <code>Ctrl+`</code>)에서 아래 두 줄을 실행해 버전 숫자가 나오면 성공입니다.
+        <div class="prompt"><button class="copy" type="button">복사</button><span class="body">node -v
+npx -v</span></div></li>
+      <li><strong>에이전트 확장 설치</strong><br>
+        VS Code 확장 탭(<code>Ctrl+Shift+X</code>)에서 쓰려는 에이전트 이름(Claude Code, Codex, Antigravity)으로 검색해 설치하고, 각 서비스 계정으로 로그인합니다.</li>
+    </ol>
+    <div style="margin-top:12px">
+      <a class="btn ghost" href="https://code.visualstudio.com/" target="_blank" rel="noopener">VS Code 내려받기 →</a>
+      <a class="btn ghost" href="https://nodejs.org/" target="_blank" rel="noopener">Node.js 내려받기 →</a>
+    </div>
+    <p class="legend">회사 PC는 보안 정책 때문에 프로그램·확장 설치가 막혀 있을 수 있습니다. 특강 전에 미리 설치해 보고, 막히면 관리 부서에 문의하세요.</p>
     <div class="note"><div class="ic">💡</div><p><strong>규칙 문서 한 장을 폴더에 둡니다.</strong> 폴더 맨 위에 "이 폴더는 무엇이고, 파일은 어디에 두고, 무엇은 건드리지 마라"를 적은 마크다운(예: <code>AGENTS.md</code>)을 두면, 어떤 에이전트로 갈아타도 같은 규칙으로 일합니다.</p></div>
   </section>
 
@@ -319,6 +384,8 @@
       <li>내가 동의하기 전에는 아무것도 만들지 않습니다. 기획서를 쓰기 전 단계에 딱 맞습니다.</li>
       <li>Matt Pocock의 스킬 모음(<code>mattpocock/skills</code>)에 들어 있습니다.</li>
     </ul>
+    <div class="note"><div class="ic">💡</div><p><strong>npx란?</strong> 인터넷에 공개된 Node.js 프로그램을 <strong>내 컴퓨터에 따로 설치하지 않고 한 번 받아서 바로 실행</strong>해 주는 명령입니다. 앱을 깔지 않고 웹에서 한 번 쓰고 닫는 것과 비슷합니다. 아래 명령의 <code>npx -y skills ...</code>는 "skills라는 설치 도구를 받아 바로 실행해 줘"라는 뜻이고, <code>-y</code>는 "받을까요?"라는 확인 질문에 미리 "예"라고 답해 두는 옵션입니다. 이 설치 도구가 grill-me 스킬 파일을 에이전트가 읽는 폴더에 넣어 줍니다.</p></div>
+    <p>스킬은 VS Code 터미널에서 <code>npx</code> 명령으로 설치합니다. <code>npx</code>는 Node.js와 함께 설치되므로, <strong>02의 Node.js 설치를 먼저 마쳐야</strong> 합니다. <code>npx</code>를 찾을 수 없다는 오류가 나면 Node.js를 설치한 뒤 VS Code를 다시 켜세요.</p>
     <p>Claude Code에 설치하는 명령(터미널에서 실행):</p>
     <div class="prompt"><button class="copy" type="button">복사</button><span class="body">npx -y skills add mattpocock/skills --skill grill-me --agent claude-code</span></div>
     <p class="legend">설치 방법은 바뀔 수 있으니 실행 전에 skills.sh의 grill-me 페이지에서 최신 명령을 확인하세요. 다른 에이전트는 <code>--agent</code> 뒤의 이름을 바꿉니다.</p>
